@@ -47,6 +47,12 @@
                 </form>
             </section>
 
+            <section id="quote">
+                <h2>今日一句</h2>
+                <p id="quote-text">点下面的按钮试试</p>
+                <button id="quote-btn">换一句</button>
+            </section>
+
             <section id="cards">
                 <h2>作品</h2>
                 <div class="cards">
@@ -81,4 +87,22 @@
     <footer>
         <p>@ 2026 Tw02seven</p>
     </footer>
+
+    <script>
+        var quotes = [
+            '先能跑，再好看',
+            '看不懂就拆开看',
+            '改一行也是进步',
+            '做不完就做小一点' 
+        ];
+
+        var btn = document.getElementById('quote-btn');
+        var text = document.getElementById('quote-text');
+
+        btn.onclick = function(){
+            var i = Math.floor(Math.random() * quotes.length);
+            text.textContent = quotes[i];
+        };
+    </script>
+
 </body>
