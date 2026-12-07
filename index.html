@@ -98,10 +98,17 @@
 
         var btn = document.getElementById('quote-btn');
         var text = document.getElementById('quote-text');
+        
+        var saved = localStorage.getItem('lastQuote');
+        if(saved){
+            text.textContent = saved;
+        }
+
 
         btn.onclick = function(){
             var i = Math.floor(Math.random() * quotes.length);
             text.textContent = quotes[i];
+            localStorage.setItem('lastQuote',quotes[i]);
         };
     </script>
 
