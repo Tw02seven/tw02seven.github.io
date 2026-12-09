@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>待办</title>
+    <style>
+        body { font-family: "Microsoft YaHei", sans-serif; max-width: 480px; margin: 40px auto; padding: 0 16px; }
+        .row { display: flex; gap: 8px; }
+        input { flex: 1; padding: 8px 12px; border: 1px solid #ccc; border-radius: 8px; }
+        button { padding: 8px 16px; background: #2f5fe0; color: #fff; border: none; border-radius: 8px; cursor: pointer; }
+        li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid #eee; }
+        li button { padding: 4px 10px; background: #e5e9f5; color: #2f5fe0; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <h1>待办</h1>
+    <div class="row">
+        <input id="input" placeholder="要做什么">
+        <button id="add">添加</button>
+    </div>
+    <ul id="list"></ul>
+
+    <script>
+        var input = document.getElementById('input');
+        var addBtn = document.getElementById('add');
+        var list = document.getElementById('list');
+
+        var todos = JSON.parse(localStorage.getItem('todos') || '[]');
+
+        function render() {
+            list.innerHTML = '';
+            todos.forEach(function (text, i) {
+                var li = document.createElement('li');
+                li.textContent = text;
+
+                var del = document.createElement('button');
+                del.textContent = '删';
+                del.onclick = function () {
+                    todos.splice(i, 1);
+                    save();
+                    render();
+                };
+
+                li.appendChild(del);
+                list.appendChild(li);
+            });
+        }
+
+        function save() {
+            localStorage.setItem('todos', JSON.stringify(todos));
+        }
+
+        addBtn.onclick = function () {
+            var text = input.value.trim();
+            if (!text) return;
+            todos.push(text);
+            save();
+            render();
+            input.value = '';
+        };
+
+        render();
+    </script>
+</body>
+</html>

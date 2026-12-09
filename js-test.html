@@ -10,20 +10,14 @@
     <button id="btn">点我</button>
 
     <script>
-       var quotes = [
-         '慢工出烂活',
-         '先跑起来，再跑好看',
-         '做不完就做小一点',
-         '改一行也是进步'
-       ];
+        var quotes = ['先能跑，再好看', '看不懂就拆开看', '改一行也是进步', '做不完就做小一点'];
+        var btn = document.getElementById('btn');
+        var title = document.getElementById('title');
 
-       var btn = document.getElementById('btn')
-       var title = document.getElementById('title')
-    
-       btn.onclick = function () {
-        var i = Math.floor(Math.random() * quotes.length)
-        title.textContent = quotes[i]
-       } ;
+        btn.onclick = function () {
+            var i = Math.floor(Math.random() * quotes.length);
+            title.textContent = quotes[i];
+        };
     </script>
 </body>
 </html>
