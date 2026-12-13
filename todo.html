@@ -29,6 +29,10 @@
         var todos = JSON.parse(localStorage.getItem('todos') || '[]');
 
         function render() {
+            if (todos.length === 0) {
+                list.innerHTML = '<li style="color: #999;">还没有待办</li>';
+                return;
+            }
             list.innerHTML = '';
             todos.forEach(function (text, i) {
                 var li = document.createElement('li');
@@ -58,6 +62,10 @@
             save();
             render();
             input.value = '';
+        };
+
+        input.onkeydown = function (e) {
+            if(e.key === 'Enter') addBtn.onclick();
         };
 
         render();
