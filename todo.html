@@ -1,18 +1,57 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>待办</title>
     <style>
-        body { font-family: "Microsoft YaHei", sans-serif; max-width: 480px; margin: 40px auto; padding: 0 16px; }
-        .row { display: flex; gap: 8px; }
-        input { flex: 1; padding: 8px 12px; border: 1px solid #ccc; border-radius: 8px; }
-        button { padding: 8px 16px; background: #2f5fe0; color: #fff; border: none; border-radius: 8px; cursor: pointer; }
-        li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid #eee; }
-        li button { padding: 4px 10px; background: #e5e9f5; color: #2f5fe0; font-size: 13px; }
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            max-width: 480px;
+            margin: 40px auto;
+            padding: 0 16px;
+        }
+
+        .row {
+            display: flex;
+            gap: 8px;
+        }
+
+        input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 8px 16px;
+            background: #2f5fe0;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        li button {
+            padding: 4px 10px;
+            background: #e5e9f5;
+            color: #2f5fe0;
+            font-size: 13px;
+        }
     </style>
 </head>
+
 <body>
     <h1>待办</h1>
     <div class="row">
@@ -34,41 +73,49 @@
                 return;
             }
             list.innerHTML = '';
-            todos.forEach(function (text, i) {
+            todos.forEach(function (item, i) {
                 var li = document.createElement('li');
-                li.textContent = text;
 
-                var del = document.createElement('button');
-                del.textContent = '删';
-                del.onclick = function () {
-                    todos.splice(i, 1);
+                var check = document.createElement('input');
+                check.type = 'checkbox';
+                check.checked = item.done;
+                check.onchange = function () {
+                    item.done = check.checked;
                     save();
                     render();
                 };
 
-                li.appendChild(del);
-                list.appendChild(li);
-            });
+                var span = document.createElement('span');
+                span.textContent = item.text;
+                if (item.done) span.className = 'done';
+
+                var edit = document.createElement('button');
+                edit.textContent = '改';
+                edit.onclick = function () {
+                    var next = prompt('改成什么？', item.text);
+                    if (next && next.trim()) {
+                        item.text = next.trim();
+                        save();
+                        render();
+                    }
+                };
+
+                    var del = document.createElement('button');
+                    del.textContent = '删';
+                    del.onclick = function () {
+                        todos.splice(i, 1);
+                        save();
+                        render();
+                    };
+
+                    li.appendChild(check);
+                    li.appendChild(span);
+                    li.appendChild(edit);
+                    li.appendChild(del);
+                    list.appendChild(li);
+                });
         }
-
-        function save() {
-            localStorage.setItem('todos', JSON.stringify(todos));
-        }
-
-        addBtn.onclick = function () {
-            var text = input.value.trim();
-            if (!text) return;
-            todos.push(text);
-            save();
-            render();
-            input.value = '';
-        };
-
-        input.onkeydown = function (e) {
-            if(e.key === 'Enter') addBtn.onclick();
-        };
-
-        render();
     </script>
 </body>
+
 </html>
