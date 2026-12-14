@@ -18,7 +18,7 @@
             gap: 8px;
         }
 
-        input {
+        #input {
             flex: 1;
             padding: 8px 12px;
             border: 1px solid #ccc;
@@ -48,6 +48,21 @@
             background: #e5e9f5;
             color: #2f5fe0;
             font-size: 13px;
+        }
+
+        li span {
+            flex: 1;
+        }
+
+        .done {
+            text-decoration: line-through;
+            color: #999;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
         }
     </style>
 </head>
@@ -100,21 +115,39 @@
                     }
                 };
 
-                    var del = document.createElement('button');
-                    del.textContent = '删';
-                    del.onclick = function () {
-                        todos.splice(i, 1);
-                        save();
-                        render();
-                    };
+                var del = document.createElement('button');
+                del.textContent = '删';
+                del.onclick = function () {
+                    todos.splice(i, 1);
+                    save();
+                    render();
+                };
 
-                    li.appendChild(check);
-                    li.appendChild(span);
-                    li.appendChild(edit);
-                    li.appendChild(del);
-                    list.appendChild(li);
-                });
+                li.appendChild(check);
+                li.appendChild(span);
+                li.appendChild(edit);
+                li.appendChild(del);
+                list.appendChild(li);
+            });
         }
+        function save() {
+            localStorage.setItem('todos', JSON.stringify(todos));
+        }
+
+        addBtn.onclick = function () {
+            var text = input.value.trim();
+            if (!text) return;
+            todos.push({text: text, done: false});
+            save();
+            render();
+            input.value = '';
+        };
+
+        input.onkeydown = function (e) {
+            if (e.key === 'Enter') addBtn.onclick();
+        };
+
+        render();
     </script>
 </body>
 
