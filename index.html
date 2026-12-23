@@ -108,6 +108,9 @@
         btn.onclick = function(){
             var i = Math.floor(Math.random() * quotes.length);
             text.textContent = quotes[i];
+            text.classList.remove('fade');
+            void text.offsetWidth;
+            text.classList.add('fade')
             localStorage.setItem('lastQuote',quotes[i]);
         };
     </script>
